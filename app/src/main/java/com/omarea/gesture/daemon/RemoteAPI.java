@@ -8,13 +8,16 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.UnsupportedEncodingException;
+import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLConnection;
 import java.net.URLEncoder;
 
 public class RemoteAPI {
     private final static Object networkWaitLock = new Object();
-    private static String host = "http://localhost:8906/";
+    private static final String host = "http://localhost:8906/";
+    private static final int connectTimeout = 100;
+    private static final int readTimeout = 3000;
 
     public static boolean isOnline() {
         String result = loadContent("version");
@@ -70,7 +73,7 @@ public class RemoteAPI {
         }).start();
         try {
             synchronized (networkWaitLock) {
-                networkWaitLock.wait(5000);
+                networkWaitLock.wait(connectTimeout + readTimeout);
             }
         } catch (Exception ignored) {
         }
@@ -95,7 +98,7 @@ public class RemoteAPI {
         }).start();
         try {
             synchronized (networkWaitLock) {
-                networkWaitLock.wait(5000);
+                networkWaitLock.wait(10000);
             }
         } catch (Exception ignored) {
         }
@@ -105,8 +108,8 @@ public class RemoteAPI {
 
     private static String readResponse(URLConnection connection) {
         try {
-            connection.setConnectTimeout(100);
-            connection.setReadTimeout(3000);
+            connection.setConnectTimeout(connectTimeout);
+            connection.setReadTimeout(readTimeout);
 
             StringBuilder stringBuffer = new StringBuilder();
             BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(connection.getInputStream()));
@@ -143,6 +146,18 @@ public class RemoteAPI {
             public void run() {
                 try {
                     loadContent("windowed?" + URLEncoder.encode(component, "UTF-8"));
+                } catch (UnsupportedEncodingException ignored) {
+                }
+            }
+        }).start();
+    }
+
+    public static void shell(final String content) {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    loadContent("shell?" + URLEncoder.encode(content, "UTF-8"));
                 } catch (UnsupportedEncodingException ignored) {
                 }
             }

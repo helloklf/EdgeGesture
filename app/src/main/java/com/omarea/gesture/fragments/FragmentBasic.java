@@ -28,6 +28,8 @@ import com.omarea.gesture.daemon.RemoteAPI;
 import com.omarea.gesture.util.GlobalState;
 
 import java.util.List;
+import java.util.Timer;
+import java.util.TimerTask;
 
 public class FragmentBasic extends FragmentSettingsBase {
     private BroadcastReceiver broadcastReceiver = new BroadcastReceiver() {
@@ -137,8 +139,27 @@ public class FragmentBasic extends FragmentSettingsBase {
             }
         });
 
-        updateView();
+        starEnhancedModeWatch();
         activity.registerReceiver(broadcastReceiver, new IntentFilter(getString(R.string.action_adb_process)));
+    }
+
+    private Timer enhancedModeWatch;
+    private void starEnhancedModeWatch() {
+        stopEnhancedModeWatch();
+
+         enhancedModeWatch = new Timer();
+         enhancedModeWatch.schedule(new TimerTask() {
+            @Override
+            public void run() {
+                updateView();
+            }
+        }, 0, 5000);
+    }
+    private void stopEnhancedModeWatch() {
+        if (enhancedModeWatch != null) {
+            enhancedModeWatch.cancel();
+            enhancedModeWatch = null;
+        }
     }
 
     private void openUrl(String url) {
@@ -155,16 +176,26 @@ public class FragmentBasic extends FragmentSettingsBase {
     }
 
     private void updateView() {
-        Activity activity = getActivity();
-
-        ((Checkable) activity.findViewById(R.id.enable_service)).setChecked(serviceRunning());
-
+        final Activity activity = getActivity();
+        final boolean serviceRunning = serviceRunning();
         GlobalState.enhancedMode = RemoteAPI.isOnline();
-        ImageView enhanced_mode = activity.findViewById(R.id.enhanced_mode);
-        if (GlobalState.enhancedMode) {
-            enhanced_mode.setImageDrawable(activity.getDrawable(R.drawable.adb_on));
-        } else {
-            enhanced_mode.setImageDrawable(activity.getDrawable(R.drawable.adb_off));
+
+        final ImageView enhanced_mode = activity.findViewById(R.id.enhanced_mode);
+        final Checkable enable_service = activity.findViewById(R.id.enable_service);
+        if (enhanced_mode != null) {
+            enhanced_mode.post(new Runnable() {
+                @Override
+                public void run() {
+                    enable_service.setChecked(serviceRunning);
+
+                    if (GlobalState.enhancedMode) {
+                        enhanced_mode.setImageDrawable(activity.getDrawable(R.drawable.adb_on));
+                        stopEnhancedModeWatch();
+                    } else {
+                        enhanced_mode.setImageDrawable(activity.getDrawable(R.drawable.adb_off));
+                    }
+                }
+            });
         }
     }
 
@@ -192,6 +223,7 @@ public class FragmentBasic extends FragmentSettingsBase {
 
     @Override
     public void onPause() {
+        stopEnhancedModeWatch();
         getActivity().unregisterReceiver(broadcastReceiver);
         super.onPause();
     }

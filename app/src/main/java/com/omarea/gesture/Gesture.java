@@ -15,6 +15,8 @@ import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.widget.Toast;
 
+import java.io.File;
+
 public class Gesture extends Application {
     public static final Handler handler = new Handler();
     @SuppressLint("StaticFieldLeak")

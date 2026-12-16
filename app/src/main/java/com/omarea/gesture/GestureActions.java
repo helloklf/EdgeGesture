@@ -373,8 +373,15 @@ public class GestureActions {
         }
 
         String shell = configEx.getString(SpfConfigEx.prefix_shell + action.exKey, "");
+
         if (!shell.isEmpty()) {
-            KeepShellPublic.doCmdSync(shell);
+            if (Gesture.config.getBoolean(SpfConfig.ROOT, SpfConfig.ROOT_DEFAULT)) {
+                KeepShellPublic.doCmdSync(shell);
+            } else if (RemoteAPI.isOnline()) {
+                RemoteAPI.shell(shell);
+            } else {
+                KeepShellPublic.doCmdSync(shell);
+            }
         }
     }
 

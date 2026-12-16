@@ -5,6 +5,7 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.URLDecoder;
 import java.util.ArrayList;
+import java.util.Base64;
 
 public class RemoteAPI {
     private ArrayList<String> recentBlackList = new ArrayList<String>() {{
@@ -117,9 +118,15 @@ public class RemoteAPI {
             responseEnd(socket, "error");
         } else if (request.startsWith("/shell")) {
             if (request.contains("?")) {
-                // KeepShellPublic.doCmdSync(request.substring(request.indexOf("?") + 1));
+                try {
+                    String shell = URLDecoder.decode(request.substring(request.indexOf("?") + 1), "UTF-8");
+                    responseEnd(socket, KeepShellPublic.doCmdSync(shell));
+                    return;
+                } catch (UnsupportedEncodingException ignored) {
+
+                }
             }
-            responseEnd(socket, "unsupported");
+            responseEnd(socket, "error");
         } else if (request.startsWith("/xiaomi-handymode")) {
             if (request.contains("?")) {
                 responseEnd(socket, KeepShellPublic.doCmdSync("settings put system handy_mode_state 0\nsettings put system handy_mode_state 1\nam broadcast -a miui.action.handymode.changemode --ei mode " + request.substring(request.indexOf("?") + 1)));
@@ -150,25 +157,34 @@ public class RemoteAPI {
                     // System.out.println(requestHeader);
 
                     // 获得GET参数
-                    if (requestHeader.startsWith("GET")) {
+                    if (requestHeader.startsWith("GET")) { // GET /xxx/xx HTTP/1.1
                         int begin = requestHeader.indexOf("/?") + 1;
                         int end = requestHeader.indexOf("HTTP/");
                         String condition = requestHeader.substring(begin + 3, end).trim();
                         routerMatch(condition, socket);
+                    } else if (requestHeader.startsWith("POST")) { // POST /xxx/xx HTTP/1.1
+                        // System.out.println("POST>>" + requestHeader);
+                        int begin = requestHeader.indexOf("/?") + 1;
+                        int end = requestHeader.indexOf("HTTP/");
+                        String condition = requestHeader.substring(begin + 4, end).trim();
+                        // System.out.println("POST>>" + condition);
+                        routerMatch(condition, socket);
                     }
 
-                    /**
-                     * 获得POST参数
-                     * 1.获取请求内容长度
-                     */
+                    /*
+                     * // 获得POST参数
+                     * // 1.获取请求内容长度
                     if (requestHeader.startsWith("Content-Length")) {
-                        int begin = requestHeader.indexOf("Content-Lengh:") + "Content-Length:".length();
+                        System.out.println("" + requestHeader);
+                        int begin = requestHeader.indexOf("Content-Lengh:") + "Content-Length:".length() + 1;
                         String postParamterLength = requestHeader.substring(begin).trim();
                         contentLength = Integer.parseInt(postParamterLength);
                         // System.out.println("POST参数长度是：" + Integer.parseInt(postParamterLength));
                     }
+                     */
                 }
 
+                /*
                 StringBuffer sb = new StringBuffer();
                 if (contentLength > 0) {
                     for (int i = 0; i < contentLength; i++) {
@@ -176,6 +192,7 @@ public class RemoteAPI {
                     }
                     // System.out.println("POST参数是：" + sb.toString());
                 }
+                */
 
                 /*
                 // 发送回执
