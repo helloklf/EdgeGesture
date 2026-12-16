@@ -16,6 +16,6 @@
         android:maxLength="1024"
         android:paddingStart="20dp"
         android:paddingEnd="20dp"
-        android:textSize="12sp" />
+        android:textSize="14sp" />
 
 </LinearLayout>

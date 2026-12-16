@@ -5,13 +5,19 @@ import android.app.ActivityManager;
 import android.app.UiModeManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.LinearLayout;
 import android.widget.TabHost;
+import android.widget.TextView;
 
 import com.omarea.gesture.fragments.Fragment3Section;
 import com.omarea.gesture.fragments.FragmentBasic;
@@ -24,6 +30,26 @@ import com.omarea.gesture.util.Memory;
 
 public class SettingsActivity extends Activity {
     private boolean inLightMode = false;
+
+    private View tabIndicator(String label) {
+        TextView view = new TextView(this);
+        view.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f));
+        view.setGravity(Gravity.CENTER);
+        view.setTypeface(null, Typeface.BOLD);
+        view.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
+        int bottomPadding = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 12, getResources().getDisplayMetrics());
+        view.setPadding(0, bottomPadding / 2, 0, bottomPadding);
+        view.setText(label);
+
+        TypedValue value = new TypedValue();
+        if (getTheme().resolveAttribute(android.R.attr.textColorPrimary, value, true)) {
+            ColorStateList colors = getResources().getColorStateList(value.resourceId, getTheme());
+            if (colors != null) {
+                view.setTextColor(colors);
+            }
+        }
+        return view;
+    }
 
     private void setTheme(boolean restart) {
         UiModeManager uiModeManager = (UiModeManager) getSystemService(Context.UI_MODE_SERVICE);
@@ -60,15 +86,15 @@ public class SettingsActivity extends Activity {
             final TabHost tabHost = findViewById(R.id.main_tabhost);
             tabHost.setup();
             tabHost.addTab(tabHost.newTabSpec("Basic")
-                    .setContent(R.id.main_tab_0).setIndicator("", getDrawable(R.drawable.gesture_tab_switch)));
+                    .setContent(R.id.main_tab_0).setIndicator(tabIndicator("开关")));
             tabHost.addTab(tabHost.newTabSpec("WhiteBar")
-                    .setContent(R.id.main_tab_1).setIndicator("", getDrawable(R.drawable.gesture_tab_apple)));
+                    .setContent(R.id.main_tab_1).setIndicator(tabIndicator("小横条手势")));
             tabHost.addTab(tabHost.newTabSpec("Edge")
-                    .setContent(R.id.main_tab_2).setIndicator("", getDrawable(R.drawable.gesture_tab_lab)));
+                    .setContent(R.id.main_tab_2).setIndicator(tabIndicator("三边手势")));
             tabHost.addTab(tabHost.newTabSpec("ThreeSection")
-                    .setContent(R.id.main_tab_3).setIndicator("", getDrawable(R.drawable.gesture_tab_edge)));
+                    .setContent(R.id.main_tab_3).setIndicator(tabIndicator("底边三段式")));
             tabHost.addTab(tabHost.newTabSpec("Other")
-                    .setContent(R.id.main_tab_4).setIndicator("", getDrawable(R.drawable.gesture_tab_settings)));
+                    .setContent(R.id.main_tab_4).setIndicator(tabIndicator("其他设置")));
 
             getFragmentManager().beginTransaction()
                     .replace(R.id.main_tab_0, new FragmentBasic()).commit();

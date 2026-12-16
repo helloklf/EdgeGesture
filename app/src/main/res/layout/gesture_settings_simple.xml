@@ -11,12 +11,8 @@
         android:orientation="vertical">
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:text="@string/simple_gesture"
-            android:fontFamily="sans-serif-light"
-            android:textAppearance="@android:style/TextAppearance.Material.Title" />
+            style="@style/page_title"
+            android:text="@string/simple_gesture" />
 
         <LinearLayout
             style="@style/card_view"

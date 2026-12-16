@@ -9,7 +9,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="请通过adb程序执行下方命令："
-        android:textSize="12dp" />
+        android:textColor="?android:attr/textColorPrimary"
+        android:textSize="14sp" />
 
     <EditText
         android:id="@+id/enhanced_mode_shell"
@@ -17,5 +18,6 @@
         android:layout_height="100dp"
         android:background="@android:color/transparent"
         android:textAlignment="center"
-        android:textSize="13dp" />
+        android:textColor="?android:attr/textColorPrimary"
+        android:textSize="15sp" />
 </LinearLayout>

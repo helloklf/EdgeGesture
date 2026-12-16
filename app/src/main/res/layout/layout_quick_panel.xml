@@ -30,7 +30,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
                 android:layout_weight="1"
-                android:alpha="0.5"
+                android:alpha="1"
                 android:text="@string/app_name"
                 android:textAlignment="center"
                 android:textColor="@android:color/white"

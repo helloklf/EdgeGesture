@@ -30,7 +30,7 @@
             android:layout_marginStart="4dp"
             android:text="@string/app_name"
             android:textColor="@android:color/white"
-            android:textSize="13dp" />
+            android:textSize="15sp" />
 
         <TextView
             android:id="@+id/item_desc"
@@ -38,8 +38,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="4dp"
             android:text="@string/app_name"
-            android:textColor="#ff888888"
-            android:textSize="10dp" />
+            android:textColor="@color/darkTextPrimary"
+            android:textSize="14sp" />
     </LinearLayout>
 
 </LinearLayout>
