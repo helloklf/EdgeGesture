@@ -252,9 +252,9 @@ public class SideGestureBar {
 
         double widthRatio = config.getInt(SpfConfig.THREE_SECTION_WIDTH, SpfConfig.THREE_SECTION_WIDTH_DEFAULT) / 100.0;
 
-        // 横屏缩小宽度，避免游戏误触
-        if (islandscape && widthRatio > 0.5) {
-            widthRatio = 0.5;
+        // 横屏适当缩小宽度，避免游戏误触（由原来的 50% 提高到 75%）
+        if (islandscape && widthRatio > 0.75) {
+            widthRatio = 0.75;
         }
 
         int barWidth = (int) (getScreenWidth(context) * widthRatio);

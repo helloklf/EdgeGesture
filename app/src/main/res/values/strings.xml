@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">Gesture</string>
-    <string name="app_name_long">Gesture(手势导航)</string>
+    <string name="app_name">Gesture手势边栏</string>
+    <string name="app_name_long">Gesture手势边栏</string>
     <string name="accessibility_keyevent_description">
         开启此辅助服务即可体验屏幕边缘手，如需个性化手势功能，请点击界面上的设置按钮。
     </string>
@@ -18,7 +18,7 @@
     <string name="confirm">确定</string>
     <string name="cancel">取消</string>
     <string name="handler_picker">选择动作响应</string>
-    <string name="please_repeat">请重复手势~</string>
+    <string name="please_repeat">请重复手势~&#10;如需关闭，可在其他设置中关闭横屏防误触</string>
     <string name="service_active_desc">请手动去系统的“设置”-“无障碍”中激活</string>
     <string name="back_hide_task">按“返回键”从多任务界面隐藏本应用</string>
     <string name="copy_success">复制成功</string>
@@ -51,6 +51,7 @@
     <string name="white_bar_gesture">小横条手势</string>
     <string name="three_section_gesture">底边三段式</string>
     <string name="other_settings">其它设置</string>
+    <string name="current_version">当前版本：</string>
     <string name="basic_settings">基础设置</string>
     <string name="custom_shell_hint">输入自定义的脚本内容，最多可输入1024个字符。 如需执行大量脚本代码，请自行存储为文件，并通过本应用调用！</string>
     <string name="custom_shell">自定义脚本</string>

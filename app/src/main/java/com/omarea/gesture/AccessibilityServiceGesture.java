@@ -321,6 +321,9 @@ public class AccessibilityServiceGesture extends AccessibilityService {
 
         setServiceInfo();
 
+        Configuration configuration = getResources().getConfiguration();
+        GlobalState.isLandscapf = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE;
+
         if (appSwitchBlackList == null) {
             appSwitchBlackList = getSharedPreferences(SpfConfig.AppSwitchBlackList, Context.MODE_PRIVATE);
         }
@@ -430,11 +433,13 @@ public class AccessibilityServiceGesture extends AccessibilityService {
     public void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
 
+        if (newConfig != null) {
+            GlobalState.isLandscapf = newConfig.orientation == Configuration.ORIENTATION_LANDSCAPE;
+        }
+
         if (floatVitualTouchBar != null && newConfig != null) {
             // 关闭常用应用面板
             QuickPanel.close();
-
-            GlobalState.isLandscapf = newConfig.orientation == Configuration.ORIENTATION_LANDSCAPE;
 
             // 如果分辨率变了，那就重新创建手势区域
             WindowManager wm = (WindowManager) getSystemService(Context.WINDOW_SERVICE);

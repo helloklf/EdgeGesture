@@ -10,12 +10,8 @@
         android:orientation="vertical">
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:fontFamily="sans-serif-light"
-            android:text="@string/three_section_gesture"
-            android:textAppearance="@android:style/TextAppearance.Material.Title" />
+            style="@style/page_title"
+            android:text="@string/three_section_gesture" />
 
         <LinearLayout
             style="@style/card_view"
@@ -111,9 +107,7 @@
                     android:text="左侧" />
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
+                    style="@style/inline_label"
                     android:text="[上滑]" />
 
                 <Button
@@ -121,9 +115,7 @@
                     style="@style/btn_handler_picker" />
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
+                    style="@style/inline_label"
                     android:text="[悬停]" />
 
                 <Button
@@ -143,9 +135,7 @@
                     android:text="中间" />
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
+                    style="@style/inline_label"
                     android:text="[上滑]" />
 
                 <Button
@@ -153,9 +143,7 @@
                     style="@style/btn_handler_picker" />
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
+                    style="@style/inline_label"
                     android:text="[悬停]" />
 
                 <Button
@@ -176,9 +164,7 @@
                     android:textColor="?android:textColorPrimary" />
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
+                    style="@style/inline_label"
                     android:text="[上滑]" />
 
                 <Button
@@ -186,9 +172,7 @@
                     style="@style/btn_handler_picker" />
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
+                    style="@style/inline_label"
                     android:text="[悬停]" />
 
                 <Button

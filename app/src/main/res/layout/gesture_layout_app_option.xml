@@ -23,7 +23,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
         android:text="@string/app_name"
-        android:textAppearance="@android:style/TextAppearance.Material.Small"
-        android:textColor="#ff888888" />
+        android:textColor="?android:attr/textColorPrimary"
+        android:textSize="14sp" />
 
 </LinearLayout>

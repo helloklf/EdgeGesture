@@ -30,7 +30,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="0dp"
                     android:layout_marginBottom="0dp"
-                    android:minWidth="80dp"
+                    android:minWidth="110dp"
+                    android:singleLine="true"
                     android:text="悬停时长"
                     android:textColor="?android:textColorPrimary"
                     android:textSize="15sp"
@@ -48,8 +49,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="该设置决定悬停多久才算触发手势，悬停时长调太短可能会导致手势不灵敏，或短滑操作难以触发"
-                android:textColor="#888"
-                android:textSize="11dp" />
+                style="@style/switch_desc" />
         </LinearLayout>
 
         <LinearLayout
@@ -92,8 +92,7 @@
                     android:orientation="horizontal">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        style="@style/inline_label"
                         android:minWidth="40dp"
                         android:text="时长" />
 
@@ -113,8 +112,7 @@
                     android:orientation="horizontal">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        style="@style/inline_label"
                         android:minWidth="40dp"
                         android:text="强度" />
 
@@ -139,8 +137,7 @@
                     android:orientation="horizontal">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        style="@style/inline_label"
                         android:minWidth="40dp"
                         android:text="时长" />
 
@@ -160,8 +157,7 @@
                     android:orientation="horizontal">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        style="@style/inline_label"
                         android:minWidth="40dp"
                         android:text="强度" />
 
@@ -178,8 +174,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/row_margin"
                     android:text="根据自己的系统调节震动反馈效果，线性马达的时长可以调小，而转子马达由于响应速度较慢，时长必须要调更大一些。"
-                    android:textColor="#888"
-                    android:textSize="11dp" />
+                    style="@style/switch_desc" />
 
             </LinearLayout>
 

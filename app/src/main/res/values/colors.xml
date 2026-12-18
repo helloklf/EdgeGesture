@@ -3,6 +3,7 @@
     <color name="colorPrimary">#BC8DE4</color>
     <color name="colorPrimaryDark">#BC8DE4</color>
     <color name="colorAccent">#BC8DE4</color>
+    <color name="darkTextPrimary">#E6E6E6</color>
     <color name="windowBackground">#ff000000</color>
     <color name="windowLightBackground">#ffeeeeee</color>
 </resources>

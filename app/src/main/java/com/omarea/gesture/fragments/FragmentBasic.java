@@ -19,6 +19,7 @@ import android.widget.ImageView;
 import android.widget.Switch;
 import android.widget.Toast;
 
+import com.omarea.gesture.AccessibilityServiceGesture;
 import com.omarea.gesture.AdbProcessExtractor;
 import com.omarea.gesture.EnhancedModeGuide;
 import com.omarea.gesture.Gesture;
@@ -71,6 +72,14 @@ public class FragmentBasic extends FragmentSettingsBase {
                         }, 1000);
                     } catch (Exception ignored) {
                     }
+                } else if (enableAccessibilityService()) {
+                    Gesture.toast("已启用" + getString(R.string.app_name), Toast.LENGTH_SHORT);
+                    v.postDelayed(new Runnable() {
+                        @Override
+                        public void run() {
+                            updateView();
+                        }
+                    }, 800);
                 } else {
                     try {
                         Intent intent = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
@@ -173,6 +182,24 @@ public class FragmentBasic extends FragmentSettingsBase {
         updateView();
 
         super.restartService();
+    }
+
+    private boolean enableAccessibilityService() {
+        try {
+            String component = getActivity().getPackageName() + "/" + AccessibilityServiceGesture.class.getName();
+            String services = Settings.Secure.getString(getActivity().getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
+            if (services == null) {
+                services = "";
+            }
+            if (!services.contains(component)) {
+                services = services.isEmpty() ? component : services + ":" + component;
+                Settings.Secure.putString(getActivity().getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, services);
+            }
+            Settings.Secure.putInt(getActivity().getContentResolver(), Settings.Secure.ACCESSIBILITY_ENABLED, 1);
+            return true;
+        } catch (Exception ignored) {
+            return false;
+        }
     }
 
     private boolean serviceRunning(Context context, String serviceName) {

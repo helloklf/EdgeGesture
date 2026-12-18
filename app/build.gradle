@@ -6,7 +6,7 @@ android {
         omarea_Signing {
             keyAlias 'omarea.com'
             keyPassword 'asdf1234'
-            storeFile file('D:/omoarea.jks')
+            storeFile file('omarea.jks')
             storePassword 'asdf1234'
         }
     }
@@ -15,8 +15,8 @@ android {
         applicationId "com.omarea.gesture"
         minSdkVersion 21
         targetSdkVersion 29
-        versionCode 104
-        versionName "1.6.4"
+        versionCode 106
+        versionName "2.0.2"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
@@ -24,10 +24,12 @@ android {
             shrinkResources true
             minifyEnabled true
             // debuggable true
+            signingConfig signingConfigs.omarea_Signing
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         release {
-            debuggable true
+            debuggable false
+            signingConfig signingConfigs.omarea_Signing
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {

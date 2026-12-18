@@ -86,7 +86,7 @@ public class ThreeSectionView extends View {
             if (gameOptimization && isLandscapf && ((gestureStartTime - lastEventTime) > 3000 || lastEvent != event.actionCode)) {
                 lastEvent = event.actionCode;
                 lastEventTime = System.currentTimeMillis();
-                Gesture.toast(this.getContext().getString(R.string.please_repeat), Toast.LENGTH_SHORT);
+                Gesture.toast(this.getContext().getString(R.string.please_repeat), Toast.LENGTH_LONG);
                 remindState = true;
                 invalidate();
                 postDelayed(new Runnable() {
