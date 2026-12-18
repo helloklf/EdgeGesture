@@ -5,6 +5,7 @@ import android.app.AlertDialog;
 import android.content.ComponentName;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -14,6 +15,7 @@ import android.widget.Button;
 import android.widget.Checkable;
 import android.widget.CompoundButton;
 import android.widget.Switch;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.omarea.gesture.AdbProcessExtractor;
@@ -36,6 +38,12 @@ public class FragmentOther extends FragmentSettingsBase {
         final Activity activity = getActivity();
 
         final PackageManager p = activity.getPackageManager();
+        try {
+            PackageInfo packageInfo = p.getPackageInfo(activity.getPackageName(), 0);
+            ((TextView) activity.findViewById(R.id.current_version)).setText(
+                    getString(R.string.current_version) + packageInfo.versionName);
+        } catch (PackageManager.NameNotFoundException ignored) {
+        }
         final ComponentName startActivity = new ComponentName(activity.getApplicationContext(), StartActivity.class);
         final CompoundButton hide_start_icon = activity.findViewById(R.id.hide_start_icon);
         hide_start_icon.setOnClickListener(new View.OnClickListener() {

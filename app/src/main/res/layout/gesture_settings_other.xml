@@ -235,5 +235,19 @@
                     android:textAlignment="center" />
             </LinearLayout>
         </LinearLayout>
+
+        <LinearLayout
+            style="@style/card_view"
+            android:orientation="vertical"
+            android:padding="10dp">
+
+            <TextView
+                android:id="@+id/current_version"
+                style="@style/card_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:text="@string/current_version" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

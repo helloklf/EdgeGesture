@@ -30,9 +30,9 @@ public class SpfConfig {
     public static final int CONFIG_LEFT_EVENT_HOVER_DEFAULT = Handlers.GLOBAL_ACTION_RECENTS;
     // 右侧手势区域
     public static final String CONFIG_RIGHT_ALLOW_PORTRAIT = "CONFIG_RIGHT_ALLOW_PORTRAIT";
-    public static final boolean CONFIG_RIGHT_ALLOW_PORTRAIT_DEFAULT = true;
+    public static final boolean CONFIG_RIGHT_ALLOW_PORTRAIT_DEFAULT = false;
     public static final String CONFIG_RIGHT_ALLOW_LANDSCAPE = "CONFIG_RIGHT_ALLOW_LANDSCAPE";
-    public static final boolean CONFIG_RIGHT_ALLOW_LANDSCAPE_DEFAULT = false;
+    public static final boolean CONFIG_RIGHT_ALLOW_LANDSCAPE_DEFAULT = true;
     public static final String CONFIG_RIGHT_HEIGHT = "CONFIG_RIGHT_HEIGHT";
     public static final int CONFIG_RIGHT_HEIGHT_DEFAULT = 65; // 高度百分比
     public static final String CONFIG_RIGHT_EVENT = "CONFIG_RIGHT_EVENT";
@@ -56,15 +56,15 @@ public class SpfConfig {
     public static final String CONFIG_HOT_BOTTOM_HEIGHT = "CONFIG_HOT_BOTTOM_HEIGHT";
     public static final int CONFIG_HOT_BOTTOM_HEIGHT_DEFAULT = 9; // 底部热区高度
     public static final String VIBRATOR_USE_SYSTEM = "VIBRATOR_USE_SYSTEM"; // 是否使用系统默认的震动设置
-    public static final boolean VIBRATOR_USE_SYSTEM_DEFAULT = true; // 是否使用系统默认的震动设置 默认值
+    public static final boolean VIBRATOR_USE_SYSTEM_DEFAULT = false; // 是否使用系统默认的震动设置 默认值
     public static final String VIBRATOR_TIME = "VIBRATOR_TIME"; // 震动时长
-    public static final int VIBRATOR_TIME_DEFAULT = 10; // 震动时长 默认值
+    public static final int VIBRATOR_TIME_DEFAULT = 0; // 震动时长 默认值
     public static final String VIBRATOR_AMPLITUDE = "VIBRATOR_AMPLITUDE"; // 震动强度
-    public static final int VIBRATOR_AMPLITUDE_DEFAULT = 255; // 震动强度 默认值
+    public static final int VIBRATOR_AMPLITUDE_DEFAULT = 0; // 震动强度 默认值
     public static final String VIBRATOR_TIME_LONG = "VIBRATOR_TIME_LONG"; // 震动时长
-    public static final int VIBRATOR_TIME_LONG_DEFAULT = 16; // 震动时长 默认值
+    public static final int VIBRATOR_TIME_LONG_DEFAULT = 0; // 震动时长 默认值
     public static final String VIBRATOR_AMPLITUDE_LONG = "VIBRATOR_AMPLITUDE_LONG"; // 震动强度
-    public static final int VIBRATOR_AMPLITUDE_LONG_DEFAULT = 255; // 震动强度 默认值
+    public static final int VIBRATOR_AMPLITUDE_LONG_DEFAULT = 0; // 震动强度 默认值
     public static final String VIBRATOR_QUICK_SLIDE = "VIBRATOR_QUICK_SLIDE"; // 是否开启快速滑动的震动反馈
     public static final boolean VIBRATOR_QUICK_SLIDE_DEFAULT = false; // 是否开启快速滑动的震动反馈 默认值
     // iOS小横条开关
@@ -136,7 +136,7 @@ public class SpfConfig {
     public static final int THREE_SECTION_COLOR_DEFAULT = 0xee101010; // 颜色
     // 三段式手势
     public static String THREE_SECTION_LANDSCAPE = "THREE_SECTION_LANDSCAPE";
-    public static boolean THREE_SECTION_LANDSCAPE_DEFAULT = false;
+    public static boolean THREE_SECTION_LANDSCAPE_DEFAULT = true;
     public static String THREE_SECTION_PORTRAIT = "THREE_SECTION_PORTRAIT";
     public static boolean THREE_SECTION_PORTRAIT_DEFAULT = false;
     public static String THREE_SECTION_LEFT_SLIDE = "THREE_SECTION_LEFT_SLIDE";
