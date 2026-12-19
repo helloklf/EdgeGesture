@@ -155,6 +155,9 @@ public class SpfConfig {
     public static String LOW_POWER_MODE = "LOW_POWER_MODE"; // 低功耗模式
     public static boolean LOW_POWER_MODE_DEFAULT = false;
 
+    public static String AUTO_START = "AUTO_START"; // 开机自动启用手势服务
+    public static boolean AUTO_START_DEFAULT = true;
+
     public static String WINDOW_WATCH = "WINDOW_WATCH"; // 窗口监测
     public static boolean WINDOW_WATCH_DEFAULT = true;
 

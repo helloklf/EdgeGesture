@@ -319,6 +319,7 @@ public class AccessibilityServiceGesture extends AccessibilityService {
     public void onServiceConnected() {
         super.onServiceConnected();
 
+        Gesture.config.edit().putBoolean(SpfConfig.AUTO_START, true).apply();
         setServiceInfo();
 
         Configuration configuration = getResources().getConfiguration();
@@ -383,6 +384,7 @@ public class AccessibilityServiceGesture extends AccessibilityService {
             serviceDisable = new BroadcastReceiver() {
                 @Override
                 public void onReceive(Context context, Intent intent) {
+                    Gesture.config.edit().putBoolean(SpfConfig.AUTO_START, false).apply();
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                         disableSelf();
                     }
@@ -393,12 +395,24 @@ public class AccessibilityServiceGesture extends AccessibilityService {
         }
         createPopupView(false);
 
-        registerReceiver(screenStateReceiver, new IntentFilter(Intent.ACTION_SCREEN_OFF));
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            registerReceiver(screenStateReceiver, new IntentFilter(Intent.ACTION_USER_UNLOCKED));
+        if (screenStateReceiver == null) {
+            screenStateReceiver = new BroadcastReceiver() {
+                @Override
+                public void onReceive(Context context, Intent intent) {
+                    String action = intent.getAction();
+                    if (Intent.ACTION_SCREEN_ON.equals(action) || Intent.ACTION_USER_PRESENT.equals(action) || Intent.ACTION_USER_UNLOCKED.equals(action)) {
+                        createPopupView(false);
+                    }
+                }
+            };
+            IntentFilter screenStateFilter = new IntentFilter(Intent.ACTION_SCREEN_OFF);
+            screenStateFilter.addAction(Intent.ACTION_SCREEN_ON);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                screenStateFilter.addAction(Intent.ACTION_USER_UNLOCKED);
+            }
+            screenStateFilter.addAction(Intent.ACTION_USER_PRESENT);
+            registerReceiver(screenStateReceiver, screenStateFilter);
         }
-        registerReceiver(screenStateReceiver, new IntentFilter(Intent.ACTION_SCREEN_ON));
-        registerReceiver(screenStateReceiver, new IntentFilter(Intent.ACTION_USER_PRESENT));
 
         Collections.addAll(recents.blackList, getResources().getStringArray(R.array.app_switch_black_list));
 

@@ -19,7 +19,6 @@ import android.widget.ImageView;
 import android.widget.Switch;
 import android.widget.Toast;
 
-import com.omarea.gesture.AccessibilityServiceGesture;
 import com.omarea.gesture.AdbProcessExtractor;
 import com.omarea.gesture.EnhancedModeGuide;
 import com.omarea.gesture.Gesture;
@@ -62,6 +61,7 @@ public class FragmentBasic extends FragmentSettingsBase {
                 if (serviceRunning()) {
                     // System.exit(0);
                     try {
+                        config.edit().putBoolean(SpfConfig.AUTO_START, false).apply();
                         Intent intent = new Intent(getString(R.string.action_service_disable));
                         getActivity().sendBroadcast(intent);
                         v.postDelayed(new Runnable() {
@@ -73,6 +73,7 @@ public class FragmentBasic extends FragmentSettingsBase {
                     } catch (Exception ignored) {
                     }
                 } else if (enableAccessibilityService()) {
+                    config.edit().putBoolean(SpfConfig.AUTO_START, true).apply();
                     Gesture.toast("已启用" + getString(R.string.app_name), Toast.LENGTH_SHORT);
                     v.postDelayed(new Runnable() {
                         @Override
@@ -185,21 +186,7 @@ public class FragmentBasic extends FragmentSettingsBase {
     }
 
     private boolean enableAccessibilityService() {
-        try {
-            String component = getActivity().getPackageName() + "/" + AccessibilityServiceGesture.class.getName();
-            String services = Settings.Secure.getString(getActivity().getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
-            if (services == null) {
-                services = "";
-            }
-            if (!services.contains(component)) {
-                services = services.isEmpty() ? component : services + ":" + component;
-                Settings.Secure.putString(getActivity().getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, services);
-            }
-            Settings.Secure.putInt(getActivity().getContentResolver(), Settings.Secure.ACCESSIBILITY_ENABLED, 1);
-            return true;
-        } catch (Exception ignored) {
-            return false;
-        }
+        return Gesture.enableAccessibilityService(getActivity());
     }
 
     private boolean serviceRunning(Context context, String serviceName) {

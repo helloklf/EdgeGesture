@@ -7,6 +7,7 @@ import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Handler;
 import android.os.StrictMode;
+import android.provider.Settings;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.view.HapticFeedbackConstants;
@@ -19,6 +20,24 @@ public class Gesture extends Application {
     public static Context context;
     private static Vibrator vibrator;
     public static SharedPreferences config;
+
+    public static boolean enableAccessibilityService(Context context) {
+        try {
+            String component = context.getPackageName() + "/" + AccessibilityServiceGesture.class.getName();
+            String services = Settings.Secure.getString(context.getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
+            if (services == null) {
+                services = "";
+            }
+            if (!services.contains(component)) {
+                services = services.isEmpty() ? component : services + ":" + component;
+                Settings.Secure.putString(context.getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, services);
+            }
+            Settings.Secure.putInt(context.getContentResolver(), Settings.Secure.ACCESSIBILITY_ENABLED, 1);
+            return true;
+        } catch (Exception ignored) {
+            return false;
+        }
+    }
 
     public static void vibrate(VibrateMode mode, View view) {
         if (vibrator == null) {
@@ -90,6 +109,14 @@ public class Gesture extends Application {
         StrictMode.setThreadPolicy(policy);
 
         context = this;
+    }
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        if (config.getBoolean(SpfConfig.AUTO_START, SpfConfig.AUTO_START_DEFAULT)) {
+            enableAccessibilityService(this);
+        }
     }
 
     public static enum VibrateMode {
